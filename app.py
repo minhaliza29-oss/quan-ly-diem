@@ -11,6 +11,8 @@ data = {
     "Giữa kỳ":    [7.5, 8, 6, 9, 7, 6, 8.5, 6.5, 7, 9],
     "Cuối kỳ":    [8, 8, 7, 9, 7.5, 5.5, 9, 7, 7.5, 9.5],}
 df = pd.DataFrame(data)
+df.index = range(1, len(df) + 1)
+df.index.name = "STT"
 df["Tổng kết"] = (0.2 * df["Chuyên cần"] + 0.3 * df["Giữa kỳ"] + 0.5 * df["Cuối kỳ"]).round(2)
 
 def xep_loai(d):
